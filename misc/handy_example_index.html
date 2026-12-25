@@ -112,6 +112,26 @@
 
             .notice-header {
                 min-height: 125px;
+                position: relative;
+                z-index: 1;
+            }
+
+            /* Thin orange accent line with a soft fade below the logo block */
+            .notice-header::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: -10px;
+                height: 13px;
+                background: linear-gradient(
+                    to bottom,
+                    #e87900 0,
+                    #e87900 3px,
+                    rgba(232, 121, 0, 0.45) 6px,
+                    rgba(232, 121, 0, 0) 100%
+                );
+                pointer-events: none;
             }
 
             .notice-logo-image {
