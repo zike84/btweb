@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<!-- (c) BuntTech Embedded Software since 2026 -->
+<html>
+<head>
+    <title>BuntTech Embedded Software</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="res/design.css">
+    <link rel="icon" type="image/x-icon" href="res/bt_02.png">
+    <style>
+        #mobile-notice {
+            display: none;
+        }
+
+        @media screen and (max-width: 767px) {
+            #mobile-notice {
+                position: fixed;
+                inset: 0;
+                z-index: 99999;
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+                height: 100%;
+                height: 100dvh;
+                overflow-y: auto;
+                background: #ffffff;
+                color: var(--dark);
+                font-family: Arial, Helvetica, sans-serif;
+            }
+
+            .notice-header,
+            .notice-footer {
+                flex: 0 0 auto;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+                background: var(--dark);
+                color: var(--light-text);
+                text-align: center;
+            }
+
+            .notice-header {
+                min-height: 125px;
+                position: relative;
+                z-index: 1;
+            }
+
+            .notice-header::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: -10px;
+                height: 13px;
+                background: linear-gradient(
+                    to bottom,
+                    #d96f00 0,
+                    #d96f00 3px,
+                    rgba(217, 111, 0, 0.45) 6px,
+                    rgba(232, 121, 0, 0) 100%
+                );
+                pointer-events: none;
+            }
+
+            .notice-logo-image {
+                display: block;
+                width: min(280px, 75%);
+                height: auto;
+                object-fit: contain;
+            }
+
+            .notice-content {
+                flex: 1 0 auto;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 30px 24px;
+                text-align: center;
+            }
+
+            .notice-content h2 {
+                margin: 0 0 22px;
+                font-size: 21px;
+                line-height: 1.35;
+            }
+
+            .notice-content p {
+                max-width: 420px;
+                margin: 0 0 16px;
+                font-size: 17px;
+                line-height: 1.5;
+            }
+
+            .notice-ok {
+                margin-top: 18px;
+                padding: 12px 42px;
+                border: 0;
+                border-radius: 3px;
+                background: var(--dark);
+                color: #ffffff;
+                font-size: 17px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            .notice-ok:focus-visible {
+                outline: 3px solid var(--accent);
+                outline-offset: 3px;
+            }
+
+            .notice-footer {
+                min-height: 55px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="frame top-frame top-frame-bg">
+        <table class="links">
+            <colgroup>
+                <col style="width: 340px;">
+                <col style="width: 180px;">
+                <col style="width: 160px;">
+                <col style="width: 160px;">
+            </colgroup>
+            <tr>
+                <td style="text-align: left; padding-left: 10px;"><a href="index.html"><img src="res/bt_01.png" border="0" class="top-frame-top_img2"></a></td>
+                <td><span style="color: #7f8894">Solution Overview</span></td>
+                <td><a href="partnerships.html">Development Partnerships</a></td>
+                <td><a href="contact.html">About / Contact</a></td>
+            </tr>
+        </table>
+    </div>
+    <div class="frame center-frame">
+        <table class="custom-table">
+            <tr>
+                <td class="left-column hAlignedRightTd" align="top">
+                    <b>Bunt</b>Tech Loader<hr class="gray_thin"/>
+                    <span class="smallFont8 blockFontWithSpacing darkTextWithLink"><a href="usecases.html">USE CASES</a></span>
+                    <span class="smallFont8 blockFontWithSpacing darkTextWithLink"><a href="details.html">ARCHITECTURE AND INTERFACES</a></span>
+                    <span class="smallFont8 blockFontWithSpacing darkTextWithLink"><a href="status.html">DEVELOPMENT STATUS</a></span>
+                    <span class="smallFont8 blockFontWithSpacing darkTextWithLink"><a href="demos.html">DEMOS</a></span>
+                </td>
+                <td class="middle-column" align="top">
+                    <table class="overview-table">
+                        <tr height="10%">
+                            <td width="480px" class="vAlignedTopTd">
+                                The first available dynamic linker / loader for real-time embedded systems  
+                                used in functional safety and standard applications. 
+                                <br /><br /><u>Main characteristics</u>:<br />
+                                <span class="sectionFont">Modular and highly reconfigurable software architectures</span>
+                                <br />
+                                Applications, middleware services and device drivers can be loaded dynamically, for example during system startup.
+
+                                <br />
+                                <br />
+                                <span class="sectionFont">Advanced dynamic software updates</span>
+                                <br />
+                                Addition of new software packages, updates and removal of existing software packages can be carried out without affecting the integrity of the operating system / firmware.
+
+                                <br />
+                                <br />
+                                <span class="sectionFont">Innovative safety integrity protection</span>
+                                <br />
+                                Safety integrity protection mechanism, integrated into <b>Bunt</b>Tech Loader, ensures correct execution of the loading process.
+
+                                <br />
+                                <br />
+                                <span class="sectionFont">Seamless system integration</span>
+                                <br />
+                                With clearly defined interfaces, <b>Bunt</b>Tech Loader can be easily integrated into existing firmware projects as a library.
+                            </td>
+                            <td width="400px" class="vAlignedTopTd hAlignedCenterTd">
+                                <img src="res/bta_01.png" class="img_half_right"/>
+                                <span class="figureFont">
+                                    Illustration: simplified embedded system architecture including  <b>Bunt</b>Tech Loader as a software component, integrated into an OS / firmware. 
+                                    Various software packages, including applications, services and device drivers (both standard and safety-related) can be designed 
+                                    as dynamically loadable software components. As such, they can be loaded by the OS / firmware at system startup or on demand and can be upgraded or removed, for example in a defined maintenance state.
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" width="100%" class="vAlignedTopTd">
+                                <span class="sectionFont">Designed for compact microcontroller systems</span>
+                                <br />
+                                Specifically, the component is designed for compact (MMU-less) microcontroller systems running bare metal firmware or RTOS such as SAFERTOS, FreeRTOS, or systems based on AUTOSAR Classic Platform for instance.
+                                <br />
+                                <br />
+                                <span class="sectionFont">Designed as a safety-related software component</span>
+                                <br />
+                                It is designed according to the safety development process for avoidance and control of systematic faults. 
+                                In combination with the safety integrity protection, it is meant for integration into embedded software systems that must meet rigorous functional safety requirements according to standards IEC 61508 and ISO 26262.
+                                <br />
+                                Nevertheless, it can also be used solely for standard (non-safety related) applications. In this case, the safety integrity protection is optional.
+                                <br />
+                                <br />
+                                <b>Further readings</b>:
+                                <ul class="very_short_indent block-list">
+                                    <li><span class="normalTextWithLink">What is it good for? See <a href="usecases.html">potential markets and use cases</a>.</span></li>
+                                    <li><span class="normalTextWithLink">How does it fit into your software architecture? See <a href="details.html">here</a>.</span></li>
+                                    <li><span class="normalTextWithLink">Is this a final product or a prototype or just an idea? See <a href="status.html">here</a>.</span></li>
+                                    <li><span class="normalTextWithLink">Sample applications including the source code can be found <a href="demos.html">here</a>.</span></li>
+                                </ul>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+                <td class="right-column"></td>
+            </tr>
+        </table>
+    </div>
+    <div class="frame bottom-frame">
+        <span><b>Privacy note</b>&nbsp; This site does not use cookies, nor does it track any personal data. For more details, please refer to <a href="terms.html">terms and conditions</a>.</span>
+        <span>&copy; 2026 <a href="index.html"><b>Bunt</b>Tech</a> Embedded Software&nbsp;|&nbsp;All Rights Reserved</span>
+    </div>
+    <!-- notice block shown only on mobile-sized screens -->
+    <div id="mobile-notice"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="mobile-notice-title">
+        <div class="notice-header">
+            <img src="res/bt_01.png" class="notice-logo-image">
+        </div>
+
+        <div class="notice-content">
+            <h2 id="mobile-notice-title">Mobile display notice</h2>
+
+            <p>
+                This website is currently not optimized for
+                mobile phone screens.
+            </p>
+
+            <p>
+                By pressing OK, you will be forwarded to the
+                normal website view.
+            </p>
+
+            <button class="notice-ok" id="mobile-notice-ok" type="button">
+                OK
+            </button>
+        </div>
+
+        <div class="notice-footer">
+            &copy; 2026&nbsp;<b>Bunt</b>Tech Embedded Software&nbsp;|&nbsp;All Rights Reserved.
+        </div>
+    </div>
+    <script>
+        (function () {
+            var notice = document.getElementById("mobile-notice");
+            var okButton = document.getElementById("mobile-notice-ok");
+
+            if (notice && okButton) {
+                okButton.addEventListener("click", function () {
+                    notice.style.display = "none";
+                });
+            }
+        }());
+    </script>
+</body>
+</html>

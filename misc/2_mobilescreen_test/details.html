@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<!-- (c) BuntTech Embedded Software since 2026 -->
+<html>
+<head>
+    <title>BuntTech Embedded Software</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="res/design.css">
+    <link rel="icon" type="image/x-icon" href="res/bt_02.png">
+</head>
+<body>
+    <div class="frame top-frame top-frame-bg">
+        <table class="links">
+            <colgroup>
+                <col style="width: 340px;">
+                <col style="width: 180px;">
+                <col style="width: 160px;">
+                <col style="width: 160px;">
+            </colgroup>
+            <tr>
+                <td style="text-align: left; padding-left: 10px;"><a href="index.html"><img src="res/bt_01.png" border="0" class="top-frame-top_img2"></a></td>
+                <td><span style="color: #7f8894">Solution Overview</span></td>
+                <td><a href="partnerships.html">Development Partnerships</a></td>
+                <td><a href="contact.html">About / Contact</a></td>
+            </tr>
+        </table>
+    </div>
+    <div class="frame center-frame">
+        <table class="custom-table">
+            <tr>
+                <td class="left-column hAlignedRightTd" align="top">
+                    <b>Bunt</b>Tech Loader<hr class="gray_thin"/>
+                    <span class="smallFont8 blockFontWithSpacing darkTextWithLink"><a href="usecases.html">USE CASES</a></span>
+                    <span class="smallFont8 blockFontWithSpacing darkTextWithLink"><b>ARCHITECTURE AND INTERFACES</b></span>
+                    <span class="smallFont8 blockFontWithSpacing darkTextWithLink"><a href="status.html">DEVELOPMENT STATUS</a></span>
+                    <span class="smallFont8 blockFontWithSpacing darkTextWithLink"><a href="demos.html">DEMOS</a></span>
+                </td>
+                <td class="middle-column" align="top">
+                    <table class="overview-table" style="height: 10%;">
+                        <tr height="10%">
+                            <td width="480px" class="vAlignedTopTd">
+                                <span class="sectionFont">Conceptual Architecture with Relevant Interfaces</span>
+                                <br />
+                                <b>Bunt</b>Tech Loader uses relocatable object files in ELF file format as an input. These files are normally
+                                produced by the compiler, during compilation of the source code (e.g. using the "-c"-option with the GNU GCC compiler).
+                                <br />
+                                <br />
+                                <u>Loading process</u>: The objects files are read from the local storage device ("Persistent Device Storage" in figure) and 
+                                loaded into "Work Memory". The loading process also includes resolving object files' relocation entries. Thereafter, the objects files can be used by the OS/firmware.
+                                <br />
+                                <br />
+                                <u>Loading vs. preloading:</u> The object files can be loaded either in RAM, or preloaded and stored in nonvolatile memory.
+                                While the former option enables loading at runtime in a manner similar to dynamic linking of modern OS, the latter option is more restrictive
+                                since typically writing to nonvolatile memory may only be allowed in certain system states (e.g. during startup to replace the object files with the downloaded newer versions).
+                                <br />
+                                <br />
+                                <u>Required functionality:</u>
+                                For the integration of the <b>Bunt</b>Tech Loader, the user's firmware must provide the following functionality (illustrated as "Base Services" in figure):
+                                <ul>
+                                  <li>
+                                      <u>File System Access</u>: Access to the file system, containing the object files.
+                                  </li>
+                                  <li>
+                                      <u>Work Memory Access</u>: Access to the work memory (RAM or flash memory), where the <b>Bunt</b>Tech Loader stores the processed object files.
+                                  </li>
+                                  <li>
+                                      <u>Safe State Handler</u>: Access to the device's central service for error handling and maintaining the safe state.
+                                      In case of a detected fault during the loading process (e.g. invalid or corrupted object file), the <b>Bunt</b>Tech Loader initiates the 
+                                      safe state transition via this interface.
+                                  </li>
+                                </ul>
+                            </td>
+                            <td width="400px" class="vAlignedTopTd hAlignedLeftTd">
+                                <img id="2_usecase2" src="res/btd_01.png" class="img_side_images"/>
+                                <span class="figureFont normalTextWithLink">
+                                    Illustration: Simplified software architecture integrating the <b>Bunt</b>Tech Loader with the user firmware.
+                                    <br />
+                                    Emphasis is placed on the direct interfaces (required and provided functionality) between the user 
+                                    firmware components ("Base Services") and the <b>Bunt</b>Tech Loader.
+                                    <br />
+                                    <br />
+                                    Note: This is a conceptual diagram without any formal notation. However, for better understanding, 
+                                    UML-style connectors are used to illustrate the most important interfaces. 
+                                </span>
+                            </td>
+                        </tr>
+
+
+                        <tr height="10%">
+                            <td width="480px" class="vAlignedTopTd" colspan="2">
+                                <u>Provided functionality:</u>
+                                <b>Bunt</b>Tech Loader offers the interfaces to load the object files and to lookup for the methods contained in those files. 
+                                The following C-code example demonstrates the use of such interfaces within the user firmware:
+                                <br />
+                                <br />
+                                <pre class="code-block">...<code><span class="line">//------------------------------------------------------------------------------------------------------</span><span class="line">uint32_t someFunction(void)</span><span class="line">{</span><span class="line">    // load object file</span><span class="line">    void* obj1 = <b>BuntTech.Loader.Deploy</b>("myFileSystem:/Components/SWC1/object_file_1.o");</span><span class="line"> </span><span class="line">    // retrieve pointers to methods within the object file</span><span class="line">    void* methodInitialize = <b>BuntTech.Loader.Lookup</b>(obj1, "initialize");</span><span class="line">    void* methodExecute = <b>BuntTech.Loader.Lookup</b>(obj1, "execute");</span><span class="line">    void* methodGetResult = <b>BuntTech.Loader.Lookup</b>(obj1, "getResult");</span><span class="line"> </span><span class="line">    // use the methods provided by the loaded object file</span><span class="line">    uint32_t statusCode = ...</span><span class="line">    ...</span><span class="line"> </span><span class="line">    return statusCode;</span><span class="line">}</span></code>...</pre>
+                                <br />
+                                <span class="normalTextWithLink">
+                                    <u>Line 5</u>: This is the main interface for object file loading into the work memory. 
+                                    <br />
+                                    <br />
+                                    Note 1: The path to the object file provided here is translated by the user firmware into the corresponding memory address pointing to the 
+                                    object file in the file system (this does not necessarily need to be a real file system, but the path translation is meant to work in that way).
+                                    Similarly, the memory address where the loaded object file shall be placed in work memory is provided by the user firmware (not visible here).
+                                    <br />
+                                    <br />
+                                    Note 2: None of the interface methods returns an execution status code. 
+                                    In case of a detected fault<sup>*)</sup>, the interface for maintaining the safe state is invoked, 
+                                    so that the code after the interface call is not executed and thus no special error handling is needed here.
+                                    <br />
+                                    <br />
+                                    <sup>*)</sup> Safety integrity protection executes various checks during the loading phase. If any of the checks fail, the safe state must be maintained.
+                                    <br />
+                                    <br />
+                                    <u>Lines 8-10</u>: After the object file is loaded the user firmware can lookup for methods provided by that file and use them. 
+                                    Note that "void"-type is used here merely for readability. Normally, the user firmware can define all types of methods offered by object files in advance 
+                                    (as function pointers) and in this way simplify their usage. An example of such a type definition is given in <a href="demos.html">demo application</a>.
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr height="10px">
+                            <td width="480px" class="vAlignedTopTd">
+                            </td>
+                            <td width="400px" class="vAlignedTopTd hAlignedCenterTd">
+                            </td>
+                        </tr>
+
+                    </table>
+                </td>
+                <td class="right-column"></td>
+            </tr>
+        </table>
+    </div>
+    <div class="frame bottom-frame">
+        <span><b>Privacy note</b>&nbsp; This site does not use cookies, nor does it track any personal data. For more details, please refer to <a href="terms.html">terms and conditions</a>.</span>
+        <span>&copy; 2026 <a href="index.html"><b>Bunt</b>Tech</a> Embedded Software&nbsp;|&nbsp;All Rights Reserved</span>
+    </div>
+</body>
+</html>
